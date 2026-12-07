@@ -13,20 +13,26 @@ figure{min-width:0;grid-template-columns:100%}article{position:relative;z-index:
 <details id=faq><summary>Do I need an internet connection?</summary><p>Setup requires a connection to download the AI files. Once installed, text and voice conversations work offline. Haven 0.9.0 does not browse the web.</p></details>
 <details><summary>Is there a message limit?</summary><p>There’s no daily chat quota or subscription required. Response speed depends on your computer.</p></details></section>
 <footer><a href="privacy.html">Privacy policy</a> <a href="notices.html">Third-party notices</a> Haven · 0.9.0 <a href="mailto:havenai.support@gmail.com?subject=Haven%200.9.0%20Support"><u>havenai.support@gmail.com</u></a> <a href="#top">Back to top ↑</a></footer>
-<dialog id=release><small>WINDOWS · BETA 0.9.0</small><h2>Get Haven</h2><p>We recommend 16 GB of RAM and a dedicated NVIDIA graphics card with 8 GB or more. On integrated graphics, voice chat can be slow and choppy.</p><p>Stay online the first time you open Haven. It’ll download 2.7 or 5.7 GB, depending on your PC. After that, you can chat offline.</p><a class=cta id=setup href="https://github.com/DJMarsail/haven-website/releases">Check availability ↗</a><p id=availability role=status></p><p style="font-size:15px">Windows may show a warning because this beta isn’t signed.</p><p><a href="#requirements" onclick="release.close();document.getElementById('requirements').open=true"><u>Will it run on my PC?</u></a></p><form method=dialog><button>Close</button></form></dialog>
+<dialog id=release><small>WINDOWS · BETA 0.9.0</small><h2>Get Haven</h2><p>We recommend 16 GB of RAM and a dedicated NVIDIA graphics card with 8 GB or more. On integrated graphics, voice chat can be slow and choppy.</p><p>Stay online the first time you open Haven. It’ll download 2.7 or 5.7 GB, depending on your PC. After that, you can chat offline.</p><a class=cta id=setup href="https://github.com/DJMarsail/haven-website/releases">Get Haven on GitHub ↗</a><p><a href="https://github.com/DJMarsail/haven-website/releases"><u>All releases and checksums ↗</u></a></p><p style="font-size:15px">Windows may show a warning because this beta isn’t signed.</p><p><a href="#requirements" onclick="release.close();document.getElementById('requirements').open=true"><u>Will it run on my PC?</u></a></p><form method=dialog><button>Close</button></form></dialog>
 <script>document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{let d=document.querySelector(a.hash);if(d.tagName==='DETAILS')d.open=true})
 const examples=[['New chat','Help me start a thank-you note after an interview.','Thanks for taking the time to meet with me today. I especially enjoyed hearing how your team helps new hires get up to speed.','Type a message or switch to voice'],['Voice conversation','Quiz me on networking. One question at a time.','You can reach a website using its IP address, but its name won’t load. What would you check first?','Voice preview · Microphone off'],['Saved memories','What did I call my fictional turtle?','Saturn! You also said he lives in a blue aquarium.','Manage saved details in Settings']]
 const buttons=document.querySelectorAll('.tabs button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));['topic','q','r','hint'].forEach((id,j)=>document.getElementById(id).textContent=examples[i][j])});buttons[0].click()
-document.getElementById('release').addEventListener('toggle',async function(){
-if(!this.open)return;
-const btn=document.getElementById('setup'),msg=document.getElementById('availability');
+async function findInstaller(){
 try{
-const res=await fetch('https://api.github.com/repos/DJMarsail/haven-website/releases/tags/v0.9.0',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(6000)});
-if(res.status===404){btn.hidden=true;btn.style.display='none';msg.textContent='The Windows download isn’t live yet.';return}
-if(!res.ok)throw Error();
-const data=await res.json(),url='https://github.com/DJMarsail/haven-website/releases/download/v0.9.0/Haven-Setup-0.9.0.exe';
-if(!data.assets.some(x=>x.browser_download_url===url&&x.state==='uploaded'))throw Error();
-btn.hidden=false;btn.style.display='inline-flex';btn.href=url;btn.textContent='Download for Windows ↓';msg.textContent='';
-}catch{btn.hidden=false;btn.style.display='inline-flex';btn.textContent='Check GitHub ↗';btn.href='https://github.com/DJMarsail/haven-website/releases';msg.textContent='We couldn’t check the download right now.'}
-})
+const res=await fetch('https://api.github.com/repos/DJMarsail/haven-website/releases?per_page=30',{credentials:'omit',cache:'no-store'});
+if(!res.ok)return;
+const base='https://github.com/DJMarsail/haven-website/releases/download/';
+for(const release of await res.json()){
+if(release.draft)continue;
+const asset=release.assets.find(a=>a.name==='Haven-Setup-0.9.0.exe'&&a.state==='uploaded'&&a.browser_download_url.startsWith(base));
+if(!asset)continue;
+const btn=document.getElementById('setup');
+btn.href=asset.browser_download_url;
+btn.textContent='Download for Windows ↓';
+return;
+}
+}catch{}
+}
+findInstaller();
+document.getElementById('release').addEventListener('toggle',function(){if(this.open && !document.getElementById('setup').href.includes('/download/'))findInstaller()});
 </script></html>
