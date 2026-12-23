@@ -6,24 +6,54 @@ body{background:linear-gradient(#05357a,#071b4a)}main{padding-bottom:9vh}h1{font
 figure{min-width:0;grid-template-columns:100%}article{position:relative;z-index:1}h1{letter-spacing:-.055em}header{background-color:#005ab0}dialog{max-height:90svh;overflow:auto}dialog h2{font-size:36px;margin:14px 0}dialog .cta{font-size:16px;padding:12px}footer{flex-wrap:wrap;gap:15px}footer{flex-wrap:wrap;gap:16px}footer a,details a{overflow-wrap:anywhere}@media(max-width:900px){nav div{gap:14px}}
 .launch-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 10px}
 .launch-actions .cta{margin:0;font-weight:700}
-.download-proof{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:3px 12px;max-width:100%;margin:12px 0 0;padding:7px 12px;border:1px solid #baf2ff66;border-radius:16px;background:#062954dd;color:#e6f9ff;font-size:13px;line-height:1.4;text-shadow:none}
+
+.download-proof{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;border-radius:40px;padding:6px 15px;border:1px solid #c8faff91;background:linear-gradient(#b4faff40,#8aeaff12 48%,#00255633 52%),#042e67cc;box-shadow:inset 0 1px 3px #ffffff59,0 4px 12px #00316c36;color:#edfbff;font-size:14px;text-shadow:none}
 .download-proof[hidden]{display:none}
-.download-proof b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums}
+.download-proof::before{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 25%,white,#70ffc5 35%,#0c6);box-shadow:0 0 9px #4cffae}
+.download-proof b{display:inline-block;font-size:17px;color:white;font-variant-numeric:tabular-nums}
+.free-note{font-size:16px;font-weight:600;text-shadow:0 1px 4px #003071}
+.compare-link{display:block;width:fit-content;margin-top:13px;color:white;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#editions h2{margin:14px 0 32px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plan{display:flex;flex-direction:column;padding:clamp(22px,3vw,36px);border-radius:28px;background:linear-gradient(145deg,#136bc0a1,#04205777);border:1px solid #acebff88;box-shadow:inset 0 2px 5px #ffffff29}
+.plan+.plan{background:linear-gradient(145deg,#5050b690,#07255c66)}
+.plan h3{margin:0;font-size:25px;letter-spacing:-.7px}
+.price{font-size:36px;font-weight:650;letter-spacing:-1px}
+.price span{font-size:16px;font-weight:400;letter-spacing:0}
+.plan p{margin:12px 0 0;font-size:17px}
+.plan ul{padding:16px 0 0;list-style:none;border-top:1px solid #ffffff40;margin:18px 0 26px}
+.plan li{padding-left:26px;position:relative;margin:6px 0}
+.plan li:before{content:"✓";color:#7effe7;position:absolute;left:0}
+.plan a{margin:auto 0 0;align-self:flex-start;padding:12px 18px;font-weight:600;font-size:16px}
 .lifetime-link,.nav-download{display:inline-flex;align-items:center;min-height:42px;border:1px solid #c8faffaa;border-radius:16px;background:linear-gradient(#ffffff30,#ffffff08);padding:9px 14px;font-weight:650}
-.lifetime-link{font-size:15px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.launch-actions{justify-content:center}.compare-link{margin:12px auto}#editions{width:92%}nav strong{font-size:24px}nav strong img{width:39px}.nav-download{font-size:13px}h1{font-size:clamp(46px,13vw,61px)}}
+@media(max-width:920px){nav div{gap:14px}}
 .nav-download{white-space:nowrap}
 :where(a,button):focus-visible{outline:2px solid #e8ffff;outline-offset:4px}
 #setup:focus-visible,.launch-actions .cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:480px){.launch-actions .cta{padding:13px 16px;font-size:16px;gap:9px}.nav-download{padding:6px 10px;min-height:36px}}
 </style>
-<header id=top><nav><strong><img alt="" src="shield.png">haven<i>.</i></strong><div><a href="#features">Preview</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#support">Support</a></div><a class="nav-download" href="https://github.com/DJMarsail/haven-website/releases/download/v1.0.0/Haven-Free-Setup-1.0.0.exe" data-open-release>Download Free ↓</a></nav>
+<header id=top><nav><strong><img alt="" src="shield.png">haven<i>.</i></strong><div><a href="#features">Preview</a><a href="#editions">Editions</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#support">Support</a></div><a class="nav-download" href="https://github.com/DJMarsail/haven-website/releases/download/v1.0.0/Haven-Free-Setup-1.0.0.exe" data-open-release>Download Free ↓</a></nav>
 <main><article><small>YOUR PERSONAL INTELLIGENCE</small><h1>Your AI.<br>Your space.</h1><p>Talk or type to Haven, your personal AI for Windows. Local conversations work offline after model setup.</p>
-<div class="launch-actions"><a class="cta" href="https://github.com/DJMarsail/haven-website/releases/download/v1.0.0/Haven-Free-Setup-1.0.0.exe" data-open-release><span class="win" aria-hidden="true"></span>Download Haven 1.0 Free</a><a class="lifetime-link" href="https://marsail.gumroad.com/l/ywxaz">Buy Lifetime · $1,000</a></div>
-<div>Free download &nbsp; · &nbsp; Windows &nbsp; · &nbsp; No subscription required</div>
-<p class="download-proof" id="download-proof" hidden><span role="status"><b id="installer-download-count"></b> Windows installer downloads</span></p>
+<div class="launch-actions"><a class="cta" href="https://github.com/DJMarsail/haven-website/releases/download/v1.0.0/Haven-Free-Setup-1.0.0.exe" data-open-release><span class="win" aria-hidden="true"></span>Download Haven Free</a></div>
+<div class="free-note">Free for Windows. No expiration. No subscription.</div>
+<p class="download-proof" id="download-proof" title="Last verified December 22, 2026"><span role="status"><b id="installer-download-count">43</b> Windows installer downloads</span></p>
+<a class="compare-link" href="#editions">Compare Free and Lifetime ↓</a>
 </article><figure><img alt="Haven’s blue glass orb" src="orb.png"></figure></main><a class="scroll" href="#features">Explore Haven　↓</a></header>
-<section id=features><small>INTERACTIVE PREVIEW</small><h2>Take a look inside.</h2><div class=tabs><button aria-pressed=true>Chat</button><button aria-pressed=false>Voice</button><button aria-pressed=false>Memory</button></div><div class=app><aside><img alt="Haven’s blue glass orb" src="orb.png"><b>Here for you.</b></aside><div class=chat aria-live=polite><b id=topic></b><p id=q></p><p id=r></p><span id=hint></span></div></div><p class=caption>Sample conversations · No microphone or personal data used</p></section><section><small>INSIDE HAVEN</small><h2>One conversation, by voice or text.</h2>
-<details open id=requirements><summary>What PC do I need?</summary><p>We recommend Windows 10 or 11 (64-bit), 16 GB of RAM, and a dedicated NVIDIA graphics card with at least 8 GB of video memory.</p><p>That’s a starting recommendation, not a confirmed minimum. Integrated graphics can make startup and voice chat slower. AMD and CPU-only setups are experimental.</p><p>Leave several gigabytes free for Haven, its model, and temporary setup files. Initial setup needs an internet connection.</p></details><details id="editions"><summary>What’s the difference between Free and Lifetime?</summary><p>Haven 1.0 Free includes local text and voice chat, memory, saved chats, and Projects. Hands, Skills, webcam, and screen sharing are not included in Free.</p><p>Lifetime adds Hands for supported Windows actions, Skills, and optional webcam and screen sharing. It’s a $1,000 one-time purchase for one person on up to two Windows PCs, with future Haven for Windows updates as released. You can request a full refund within 14 days of purchase.</p><p><a href="https://marsail.gumroad.com/l/ywxaz"><u>View Lifetime checkout ↗</u></a></p></details><details id="support"><summary>How do I get help?</summary><p>Email <a href="mailto:havenai.support@gmail.com?subject=Haven%201.0%20Support"><u>havenai.support@gmail.com</u></a> for help with setup, privacy questions or bugs. Include your Windows version and what happened.</p><p>Prefer to report a bug publicly? <a href="https://github.com/DJMarsail/haven-website/issues/new"><u>Open a public GitHub issue ↗</u></a>. Leave out personal details, private conversations and logs.</p></details><details><summary>Talk it through</summary><p>Practice an interview out loud, then type a follow-up when the room gets quiet. Haven keeps typed replies on screen.</p></details>
+<section id=features><small>INTERACTIVE PREVIEW</small><h2>Take a look inside.</h2><div class=tabs><button aria-pressed=true>Chat</button><button aria-pressed=false>Voice</button><button aria-pressed=false>Memory</button></div><div class=app><aside><img alt="Haven’s blue glass orb" src="orb.png"><b>Here for you.</b></aside><div class=chat aria-live=polite><b id=topic></b><p id=q></p><p id=r></p><span id=hint></span></div></div><p class=caption>Sample conversations · No microphone or personal data used</p></section><section id="editions" aria-labelledby="edition-title">
+<small>WINDOWS EDITIONS</small><h2 id="edition-title">What does Lifetime add?</h2>
+<div class="plans">
+<div class="plan"><h3>Haven Free</h3><div class="price">$0 <span>· No expiration</span></div>
+<p>Keep chatting for free, with no daily message limit or credit card required.</p>
+<ul><li>Local text and voice chat</li><li>Offline conversations after setup</li><li>Personal memory and saved chats</li><li>Projects to organize your work</li></ul>
+<a class="cta" href="https://github.com/DJMarsail/haven-website/releases/download/v1.0.0/Haven-Free-Setup-1.0.0.exe" data-open-release>Download Haven Free ↓</a></div>
+<div class="plan"><h3>Haven Lifetime</h3><div class="price">$1,000 <span>· One-time purchase</span></div>
+<p>Everything in Free, plus tools to work with your Windows PC.</p>
+<ul><li>Hands for supported Windows actions</li><li>Skills for repeat tasks</li><li>Optional webcam and screen sharing</li><li>One person, up to two Windows PCs</li><li>Future Windows updates as released</li></ul>
+<a class="lifetime-link" href="https://marsail.gumroad.com/l/ywxaz">Buy Lifetime on Gumroad ↗</a></div>
+</div></section>
+<section><small>INSIDE HAVEN</small><h2>One conversation, by voice or text.</h2>
+<details open id=requirements><summary>What PC do I need?</summary><p>We recommend Windows 10 or 11 (64-bit), 16 GB of RAM, and a dedicated NVIDIA graphics card with at least 8 GB of video memory.</p><p>That’s a starting recommendation, not a confirmed minimum. Integrated graphics can make startup and voice chat slower. AMD and CPU-only setups are experimental.</p><p>Leave several gigabytes free for Haven, its model, and temporary setup files. Initial setup needs an internet connection.</p></details><details><summary>Is Haven Free a trial?</summary><p>No. Keep using Free without paying or subscribing. Lifetime is an optional upgrade. You can request a full refund within 14 days of purchase.</p></details><details id="support"><summary>How do I get help?</summary><p>Email <a href="mailto:havenai.support@gmail.com?subject=Haven%201.0%20Support"><u>havenai.support@gmail.com</u></a> for help with setup, privacy questions or bugs. Include your Windows version and what happened.</p><p>Prefer to report a bug publicly? <a href="https://github.com/DJMarsail/haven-website/issues/new"><u>Open a public GitHub issue ↗</u></a>. Leave out personal details, private conversations and logs.</p></details><details><summary>Talk it through</summary><p>Practice an interview out loud, then type a follow-up when the room gets quiet. Haven keeps typed replies on screen.</p></details>
 <details><summary>Pick up where you left off</summary><p>Ask Haven to remember a project name or how you like to study. Review, edit, or delete saved details in Settings.</p></details>
 <details id=privacy><summary>Where do my chats go?</summary><p>Haven generates replies on your PC and stores chats and memories locally. You can export a conversation as a Markdown file whenever you want.</p></details>
 <details id=faq><summary>Do I need an internet connection?</summary><p>Setup requires a connection to download the AI files. Once your model is set up, local text and voice conversations work offline.</p></details>
@@ -100,10 +130,15 @@ const buttons=document.querySelectorAll('.tabs button');buttons.forEach((b,i)=>b
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
       const value = format.format(await getInstallerDownloads(controller.signal));
-      if (count.textContent !== value) count.textContent = value;
-      proof.hidden = false;
+      if (count.textContent !== value) {
+        const changed = count.textContent && !proof.hidden;
+        count.textContent = value;
+        if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          count.animate?.([{transform:'translateY(3px)',opacity:0.5},{transform:'none',opacity:1}],280);
+      }
+      proof.title = 'Last checked ' + new Date().toLocaleString();
     } catch {
-      proof.hidden = true;
+      // Retain the last verified count if GitHub is unavailable.
     } finally {
       clearTimeout(timeout);
       checking = false;
